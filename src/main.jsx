@@ -836,7 +836,7 @@ function App() {
     readingActive = useRef(false),
     cursorTrail = useRef(null),
     cursorFrame = useRef(null),
-    pointerPosition = useRef({ x: 0, y: 0, angle: 0 });
+    pointerPosition = useRef({ x: 0, y: 0 });
   const reducedMotion = useReducedMotion();
   const [musicOn, setMusicOn] = useState(false),
     [voiceOn, setVoiceOn] = useState(false),
@@ -851,17 +851,9 @@ function App() {
   };
   const updateCursorSnow = (event) => {
     if (event.pointerType === "touch") return;
-    const previousPosition = pointerPosition.current;
-    const deltaX = event.clientX - previousPosition.x;
-    const deltaY = event.clientY - previousPosition.y;
-    const angle =
-      Math.hypot(deltaX, deltaY) > 2
-        ? Math.atan2(deltaY, deltaX)
-        : previousPosition.angle;
     pointerPosition.current = {
       x: event.clientX,
       y: event.clientY,
-      angle,
     };
     if (cursorFrame.current !== null) return;
     cursorFrame.current = window.requestAnimationFrame(() => {
@@ -870,10 +862,6 @@ function App() {
       if (!trail) return;
       trail.style.setProperty("--cursor-x", `${pointerPosition.current.x}px`);
       trail.style.setProperty("--cursor-y", `${pointerPosition.current.y}px`);
-      trail.style.setProperty(
-        "--wind-angle",
-        `${pointerPosition.current.angle}rad`,
-      );
       trail.classList.add("cursor-snow-visible");
     });
   };
@@ -1415,11 +1403,11 @@ function App() {
         volume={0.4}
       />
       <div ref={cursorTrail} className="cursor-snow" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
+        {Array.from({ length: 5 }, (_, i) => (
+          <span className={`cursor-crystal crystal-${i + 1}`} key={i}>
+            <Snowflake size={11 + (i % 3) * 3} strokeWidth={1.5} />
+          </span>
+        ))}
       </div>
     </div>
   );
