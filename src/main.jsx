@@ -40,7 +40,7 @@ Merry Christmas! 🎄
 
 I wish you a Merry Christmas, hope you will have a blast today since its the biggest festival in Philippines ✨, i hope this little surprise makes you smile. Just wanted to send a little warmth and make your Christmas a bit more special along with some memories.
 
-Also Ex its been a month since we separated XD , i actually imagined spending a Christmas and new year with you when we were together, either online or IRL. If it was IRL we could have gone to some place where it snows and had fun together, i always wanted to drink a cup of hot chocolate in a freezing temperature with you, i bet you will love hot chocolates, idk why but imagining it makes me happy. I mean Christmas is always about spending time with people we love anyways, though we parted ways I'd still look forward to a day like that as good friends 🙂. But I hope you'll save room for hot chocolate after all the fried items you eat daily 😅
+Also Ex its been a month since we separated 😅 , i actually imagined spending a Christmas and new year with you when we were together, either online or IRL. If it was IRL we could have gone to some place where it snows and had fun together, i always wanted to drink a cup of hot chocolate in a freezing temperature with you, i bet you will love hot chocolates, idk why but imagining it makes me happy. I mean Christmas is always about spending time with people we love anyways, though we parted ways I'd still look forward to a day like that as good friends 🙂. But I hope you'll save room for hot chocolate after all the fried items you eat daily 😅
 
 Since we know a lot about each others I'd also like to wish a wonder 2027 and everything you do and wish to be a success including your studies and career which you are super dedicated about, i always loved to listen to you whenever you came back to the boarding house and explain it to me how well you did with your tests and exams, its like a dad listening to his kid's sweet day at school 🤣. I also wish that you lead a good healthy life in the upcoming years since u often have something that's causing issue with your health, so eat well , eat proper meal and take good care of yourself, eat on time, don't skip meals during the night and i also would like you to know if you are hungry you can let me know, I don't mind buying you food. I know we are not in relationship anymore but i don't want you to ever sleep in a empty stomach. Take good care of your granny, her blessings will always stay with you, everyone's gifted to have you around and may happiness always be present in your family. I know you wanted to take good care of your family and prove yourself to them and i wish you all the best in it. Hope all your dreams come true but also never stop grinding you little alien, where every you go, whatever you do jeSUS will always be there for you to protect you and make you succeed or maybe the god will send his guardian angels to guard you and who knows, it could be Raphael the archangel himself 😊, Merry Christmas again!.
 
@@ -1353,7 +1353,9 @@ function App() {
             <div className="voice-player">
               <button
                 className="voice-play"
-                aria-label={voiceOn ? "Pause voice message" : "Play voice message"}
+                aria-label={
+                  voiceOn ? "Pause voice message" : "Play voice message"
+                }
                 onClick={playVoice}
               >
                 {voiceOn ? <Pause /> : <Play />}
@@ -1375,10 +1377,7 @@ function App() {
               onPause={() => setVoiceOn(false)}
               onEnded={() => setVoiceOn(false)}
             >
-              <source
-                src={voiceMessage}
-                type='audio/mp4; codecs="mp4a.40.2"'
-              />
+              <source src={voiceMessage} type='audio/mp4; codecs="mp4a.40.2"' />
               <source src={voiceMessageMp3} type="audio/mpeg" />
             </audio>
           </motion.section>
