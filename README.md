@@ -1,24 +1,22 @@
 # Juliana's Little Christmas World
 
-A playful Christmas surprise built with React, Vite and Framer Motion.
+A playful Christmas surprise built with React, Vite, Framer Motion and Lucide icons.
 
 ## Run locally
-1. Install Node.js (LTS).
-2. In this folder run `npm install`.
-3. Run `npm run dev` and open the local URL shown.
-4. Run `npm run build` to create the deployable `dist` folder.
+```bash
+npm install
+npm run dev
+```
 
-## Add your own media
-Put files in these exact locations:
-- `public/photos/photo-1.jpg` through `photo-4.jpg`
-- `public/photos/favourite.jpg`
-- `public/media/christmas-song.mp3` (background music)
-- `public/media/voice-message.mp3` (your own recorded message)
-- `public/media/memory-video.mp4` (optional video)
+## Add your content
+Put photos in `public/photos/`: `photo-1.jpg` through `photo-4.jpg`, plus `favourite.jpg` for the featured photo.
 
-Replace the sample letter in `src/main.jsx` in the `letter` constant. The text-to-speech button reads that exact letter. Background music pauses when the read-aloud or voice message starts. Browsers generally require a user tap before music can start.
+Put audio in `public/media/`: `christmas-song.mp3` for background music and `voice-message.mp3` for your personal recording.
 
-## Free hosting
-Run `npm run build`, then upload the generated `dist` folder to https://app.netlify.com/drop or deploy the repository to https://vercel.com/new. Use the resulting public URL in your Abeto gift message.
+The video section has been removed. The hero uses original inline SVG illustrations for the dancing Christmas character and sheep, plus layered pine-tree scenery, ornaments, aurora glow and animated snowfall.
 
-Use music and photos/videos you own or have permission to share. Avoid placing private voice recordings or personal images on a public URL unless you're comfortable with anyone who has the link accessing them.
+## Build for free hosting
+```bash
+npm run build
+```
+Upload the generated `dist` folder to https://app.netlify.com/drop
